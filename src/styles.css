@@ -104,3 +104,27 @@ h1 em{display:block;font-family:Georgia,serif;color:#88632f;font-weight:400;lett
 .portfolio img[src$="/chalet.webp"]{filter:contrast(1.13) saturate(1.24) sepia(.08)}
 .portfolio img[src$="/lakehaus.webp"]{filter:contrast(1.06) saturate(1.09) sepia(.06)}
 .portfolio img[src$="/sherman.webp"]{filter:contrast(1.10) saturate(1.23)}
+
+
+/* Highlands masthead */
+.header-inner{min-height:66px;padding-block:10px}
+.header .button{min-height:44px;padding-block:9px}
+.header nav a{display:flex;align-items:center;min-height:44px}
+.hero{position:relative;isolation:isolate;background-color:#faf6ec;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='154' height='154'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23paper)' opacity='.085' d='M0 0h154v154H0z'/%3E%3C/svg%3E");border-bottom:2px solid #c7aa76}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/images/highlands.svg) center bottom/100% auto no-repeat;opacity:.11}
+.hero .outline{background:#faf6eced}
+@media(max-width:720px){
+ .header-inner{flex-wrap:nowrap;min-height:58px;padding:7px 4%;gap:5px}
+ .header nav{order:0;width:auto;padding:0;border:0;gap:clamp(12px,4vw,26px);font-size:14px}
+ .header .button{font-size:13px;padding:8px 10px}
+ .hero:before{background-size:auto 165px;background-position:58% bottom}
+ .seal{width:min(63vw,285px)}
+ .hero .actions .button{flex:1 1 155px;min-height:48px}
+ .offer .text-link{min-height:44px}
+}
+@media(max-width:379px){
+ .header nav{gap:11px;font-size:13px}
+ .header .button span{display:none}
+ .header .button{padding-inline:8px}
+ .hero .actions .button{flex-basis:100%}
+}
