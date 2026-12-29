@@ -33,15 +33,15 @@ h1 em{display:block;font-family:Georgia,serif;color:#88632f;font-weight:400;lett
 @media(max-width:720px){.drinkware{grid-template-columns:1fr;gap:12px}.drinkware img{height:auto}.drinkware img:last-child{aspect-ratio:1.35;object-position:50% 29%}}
 .services-grid article:nth-child(2) img{object-position:88% 32%;filter:contrast(1.05) saturate(.92)}
 .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 22px;margin-bottom:40px}
-.portfolio img{aspect-ratio:1;object-fit:cover;filter:contrast(1.05) saturate(.92)}
-.portfolio figure:first-child img{object-position:84% center;filter:brightness(1.21) saturate(.82)}
+.portfolio img{aspect-ratio:1;object-fit:cover;filter:contrast(1.08) saturate(1.13)}
+.portfolio figure:first-child img{object-position:84% center;filter:brightness(1.16) contrast(1.04) saturate(1.16)}
 .portfolio figure:nth-child(4) img{object-position:center 42%}
 .portfolio figure:nth-child(6) img{object-fit:contain;background:#101923}
-.portfolio figure:last-child img{filter:saturate(.72) contrast(1.04)}
+.portfolio figure:last-child img{filter:saturate(1.02) contrast(1.08)}
 .portfolio figcaption{font:500 23px/1.4 var(--serif);margin-top:12px}
 .portfolio small{display:block;color:#e0c495;font:15px/1.6 var(--sans)}
 .portfolio a{display:block}.portfolio a:hover figcaption{color:var(--gold)}
-.about figure img{filter:contrast(1.1) saturate(.87)}
+.about figure img{filter:contrast(1.15) saturate(1.14) sepia(.06)}
 @media(max-width:850px){.portfolio{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.portfolio{grid-template-columns:1fr}.portfolio figure:nth-child(6) img,.portfolio figure:first-child img{aspect-ratio:auto}}
 .services-grid .service-photo:first-child img{filter:none}
@@ -95,3 +95,12 @@ h1 em{display:block;font-family:Georgia,serif;color:#88632f;font-weight:400;lett
  .offer svg{width:48px;height:48px}
  .offer h3{gap:12px}
 }
+
+/* Keep natural skin tones, lift dark interiors and bring out the wood grain. */
+.services-grid img[src$="/mcfadden.webp"],
+.portfolio img[src$="/cooper.webp"]{filter:contrast(1.055) saturate(1.055) sepia(.045)}
+.services-grid img[src$="/mirror.webp"]{filter:brightness(1.17) saturate(1.12)}
+.portfolio img[src$="/duke.webp"]{filter:brightness(1.045) contrast(1.06) saturate(1.10)}
+.portfolio img[src$="/chalet.webp"]{filter:contrast(1.13) saturate(1.24) sepia(.08)}
+.portfolio img[src$="/lakehaus.webp"]{filter:contrast(1.06) saturate(1.09) sepia(.06)}
+.portfolio img[src$="/sherman.webp"]{filter:contrast(1.10) saturate(1.23)}
