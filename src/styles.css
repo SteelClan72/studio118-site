@@ -128,3 +128,12 @@ h1 em{display:block;font-family:Georgia,serif;color:#88632f;font-weight:400;lett
  .header .button{padding-inline:8px}
  .hero .actions .button{flex-basis:100%}
 }
+
+#quote{min-width:0;scroll-margin-top:20px}
+#quote label{display:block;font-size:15px;margin-bottom:14px}
+#quote input:not([hidden]),#quote textarea{display:block;width:100%;padding:11px;margin-top:5px;background:#fffdf7;color:#101b29;border:1px solid #d6c9b4;font:16px/1.45 var(--sans);resize:vertical}
+#quote :focus-visible{outline:3px solid #e1bb78;outline-offset:2px}
+#quote button{cursor:pointer;font-family:inherit}
+#quote button:disabled{opacity:.7;cursor:wait}
+#quote [role=status]{font-size:16px;overflow-wrap:anywhere}
+@media(max-width:480px){#quote{padding:20px 16px}.contact>div{min-width:0}.contact .email{overflow-wrap:anywhere}}
