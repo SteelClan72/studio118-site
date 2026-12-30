@@ -137,3 +137,20 @@ h1 em{display:block;font-family:Georgia,serif;color:#88632f;font-weight:400;lett
 #quote button:disabled{opacity:.7;cursor:wait}
 #quote [role=status]{font-size:16px;overflow-wrap:anywhere}
 @media(max-width:480px){#quote{padding:20px 16px}.contact>div{min-width:0}.contact .email{overflow-wrap:anywhere}}
+
+
+/* Individually graded portfolio photography. Keep the real pieces legible at all sizes. */
+.portfolio img[src$="-studio.webp"]{filter:none;object-position:center}
+.portfolio figure:nth-child(2) img{object-position:center 46%}
+.portfolio figure:nth-child(5) img{object-position:center 39%}
+.portfolio figure:nth-child(7) img{object-position:center 53%}
+.portfolio figure:nth-child(6) img{object-position:center}
+@media(min-width:601px) and (max-width:850px){
+ .portfolio figure:nth-child(6) img{object-fit:contain;background:#101923}
+}
+@media(max-width:600px){
+ .portfolio{grid-template-columns:minmax(0,1fr);gap:14px}
+ .portfolio figure{grid-column:auto}
+ .portfolio figure img[src$="-studio.webp"]{position:static;height:auto;aspect-ratio:auto;object-fit:contain}
+ .portfolio figure a{height:auto}
+}
