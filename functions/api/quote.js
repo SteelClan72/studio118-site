@@ -25,9 +25,11 @@ export async function onRequestPost({request}) {
     const response = await fetch('https://formsubmit.co/ajax/support@studio118.ca', {
       method:'POST', headers:{Accept:'application/json',Origin:origin,Referer:origin+'/'}, body, signal:controller.signal
     })
-    const data = await response.json()
-    if (!response.ok || String(data.success) !== 'true' || /activat|confirm your email/i.test(data.message || '')) return json({success:false},502)
+    const raw = await response.text()
+    let data
+    try { data = JSON.parse(raw) } catch { return json({success:false,reason:'upstream_non_json',upstream:response.status},502) }
+    if (!response.ok || String(data.success) !== 'true' || /activat|confirm your email/i.test(data.message || '')) return json({success:false,reason:'provider_rejected',upstream:response.status},502)
     return json({success:true})
-  } catch { return json({success:false},502) }
+  } catch (error) { return json({success:false,reason:error.name==='AbortError'?'timeout':'connection_failed'},502) }
   finally { clearTimeout(timer) }
 }
