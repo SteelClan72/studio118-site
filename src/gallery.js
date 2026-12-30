@@ -6,7 +6,6 @@ if (supported && links.length) {
   const image = dialog.querySelector('.viewer-image')
   const title = dialog.querySelector('#photo-title')
   const count = dialog.querySelector('.viewer-count')
-  const note = dialog.querySelector('.viewer-note')
   const error = dialog.querySelector('.viewer-error')
   const closeButton = dialog.querySelector('.viewer-close')
   const previous = dialog.querySelector('.viewer-prev')
@@ -25,7 +24,6 @@ if (supported && links.length) {
     if (image.getAttribute('src') !== src) image.src = src
     count.textContent = items.length > 1 ? `${index + 1} of ${items.length}` : ''
     previous.hidden = next.hidden = items.length < 2
-    note.hidden = item.dataset.viewerGroup !== 'gallery' && !src.includes('tumbler-1200.webp')
   }
 
   function stateForCurrent() {
