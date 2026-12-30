@@ -140,7 +140,7 @@ h1 em{display:block;font-family:Georgia,serif;color:#88632f;font-weight:400;lett
 
 
 /* Individually graded portfolio photography. Keep the real pieces legible at all sizes. */
-.portfolio img[src$="-studio.webp"]{filter:none;object-position:center}
+.portfolio img[src$="-studio.webp"],.portfolio figure:first-child img[src$="-studio.webp"],.portfolio figure:last-child img[src$="-studio.webp"]{filter:none;object-position:center}
 .portfolio figure:nth-child(2) img{object-position:center 46%}
 .portfolio figure:nth-child(5) img{object-position:center 39%}
 .portfolio figure:nth-child(7) img{object-position:center 53%}
