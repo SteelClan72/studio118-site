@@ -26,7 +26,7 @@ form.addEventListener('submit', async event => {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 20000)
   try {
-    const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    const response = await fetch('/api/quote', {
       method:'POST', headers:{Accept:'application/json'}, body:new FormData(form), signal:controller.signal
     })
     const data = await response.json()
